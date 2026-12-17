@@ -15,72 +15,57 @@
       pointer-events: none; z-index: 10;
     }
     .panel {
-      background: rgba(12, 16, 28, 0.72); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
-      padding: 7px 11px; font-weight: 800; font-size: 13px;
+      background: rgba(12, 16, 28, 0.72); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px; padding: 7px 11px; font-weight: 800; font-size: 13px;
     }
     #scoreBox span { color: #38bdf8; }
     #coinBox span { color: #facc15; }
     #speedBox span { color: #fb923c; }
     #soundBtn {
-      pointer-events: auto; cursor: pointer;
-      background: rgba(12, 16, 28, 0.78); border: 1px solid rgba(255,255,255,0.2);
-      color: #fff; border-radius: 10px; padding: 7px 11px; font-size: 15px;
+      pointer-events: auto; cursor: pointer; background: rgba(12, 16, 28, 0.78);
+      border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 10px; padding: 7px 11px; font-size: 15px;
     }
 
     #controls {
       position: fixed; bottom: max(env(safe-area-inset-bottom, 18px), 18px); left: 16px; right: 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      pointer-events: none; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10;
     }
     .steer-group { display: flex; gap: 14px; pointer-events: auto; }
     .ctrl-btn {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(255,255,255,0.28);
-      color: #fff; font-size: 28px; display: flex; align-items: center; justify-content: center;
-      touch-action: none;
+      width: 68px; height: 68px; border-radius: 50%; background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255,255,255,0.28); color: #fff; font-size: 28px;
+      display: flex; align-items: center; justify-content: center; touch-action: none;
     }
-    .ctrl-btn:active { background: rgba(56, 189, 248, 0.5); transform: scale(0.94); }
     #nitroBtn {
       pointer-events: auto; width: 82px; height: 82px; border-radius: 50%;
       background: radial-gradient(circle, #f97316 0%, #b91c1c 100%);
-      border: 2px solid rgba(255,200,150,0.6); color: #fff;
-      font-size: 13px; font-weight: 900; touch-action: none;
-      box-shadow: 0 0 22px rgba(249,115,22,0.55);
+      border: 2px solid rgba(255,200,150,0.6); color: #fff; font-size: 13px; font-weight: 900; touch-action: none;
     }
-    #nitroBtn:active { transform: scale(0.93); }
 
     #overlay {
-      position: fixed; inset: 0; background: rgba(6, 9, 18, 0.82);
+      position: fixed; inset: 0; background: rgba(6, 9, 18, 0.85);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       z-index: 20; padding: 18px; overflow-y: auto;
     }
     #overlay h1 { font-size: 30px; margin-bottom: 4px; }
     #overlayDesc { color: #cbd5e1; font-size: 14px; margin-bottom: 14px; text-align: center; }
     .garage-card {
-      width: 100%; max-width: 340px; background: rgba(15,23,42,0.9);
-      border: 1px solid rgba(255,255,255,0.16); border-radius: 16px;
-      padding: 14px; margin-bottom: 16px;
+      width: 100%; max-width: 340px; background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 14px; margin-bottom: 16px;
     }
     .garage-title { font-size: 12px; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px; }
     .colors { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
-    .swatch {
-      width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); cursor: pointer;
-    }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); cursor: pointer; }
     .swatch.active { border-color: #38bdf8; transform: scale(1.18); box-shadow: 0 0 10px #38bdf8; }
     .upg-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
-    .upg-btn {
-      background: #2563eb; border: none; color: #fff; padding: 6px 11px;
-      border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .upg-btn { background: #2563eb; border: none; color: #fff; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .upg-btn:disabled { background: #334155; color: #94a3b8; }
     #startBtn {
-      background: linear-gradient(135deg, #f97316, #ef4444);
-      border: none; color: #fff; padding: 14px 44px; border-radius: 14px;
-      font-size: 18px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 6px 24px rgba(249,115,22,0.5);
+      background: linear-gradient(135deg, #f97316, #ef4444); border: none; color: #fff;
+      padding: 14px 44px; border-radius: 14px; font-size: 18px; font-weight: 900; cursor: pointer;
     }
     #loadingText { margin-top: 10px; font-size: 12px; color: #94a3b8; text-align: center; }
+    #errBox { margin-top: 8px; font-size: 11px; color: #f87171; max-width: 320px; text-align: center; word-break: break-word; }
   </style>
 </head>
 <body>
@@ -131,9 +116,75 @@
     </div>
 
     <button id="startBtn">ПОЕХАЛИ</button>
-    <div id="loadingText">Готово к запуску!</div>
+    <div id="loadingText">Жми ПОЕХАЛИ</div>
+    <div id="errBox"></div>
   </div>
 
+  <!-- Обычный скрипт: кнопки и показ ошибок работают ВСЕГДА -->
+  <script>
+    window.addEventListener('error', function(e) {
+      var box = document.getElementById('errBox');
+      if (box) box.textContent = 'Ошибка: ' + (e.message || 'неизвестно');
+    });
+    window.GAME = {
+      isPlaying: false,
+      soundOn: true,
+      input: { left: false, right: false, nitro: false },
+      save: { coins: 150, eng: 1, nit: 1, han: 1, color: '#111111' },
+      onStart: null,
+      onColor: null
+    };
+    try {
+      var raw = localStorage.getItem('dodge_save_v1');
+      if (raw) Object.assign(window.GAME.save, JSON.parse(raw));
+    } catch (e) {}
+    function saveGame() {
+      try { localStorage.setItem('dodge_save_v1', JSON.stringify(window.GAME.save)); } catch (e) {}
+    }
+    function refreshUI() {
+      var s = window.GAME.save;
+      document.getElementById('coinVal').textContent = Math.floor(s.coins);
+      document.getElementById('engLvl').textContent = s.eng;
+      document.getElementById('nitLvl').textContent = s.nit;
+      document.getElementById('hanLvl').textContent = s.han;
+      [['engBtn', s.eng], ['nitBtn', s.nit], ['hanBtn', s.han]].forEach(function(p) {
+        var b = document.getElementById(p[0]), cost = p[1] * 100;
+        b.textContent = p[1] >= 5 ? 'МАКС' : cost + ' 💰';
+        b.disabled = p[1] >= 5 || s.coins < cost;
+      });
+      document.querySelectorAll('.swatch').forEach(function(el) {
+        el.classList.toggle('active', el.dataset.color === s.color);
+      });
+    }
+    refreshUI();
+
+    document.getElementById('startBtn').addEventListener('click', function() {
+      document.getElementById('overlay').style.display = 'none';
+      window.GAME.isPlaying = true;
+      if (window.GAME.onStart) window.GAME.onStart();
+    });
+    document.getElementById('soundBtn').addEventListener('click', function() {
+      window.GAME.soundOn = !window.GAME.soundOn;
+      this.textContent = window.GAME.soundOn ? '🔊' : '🔇';
+    });
+    document.querySelectorAll('.swatch').forEach(function(el) {
+      el.addEventListener('click', function() {
+        window.GAME.save.color = el.dataset.color;
+        saveGame(); refreshUI();
+        if (window.GAME.onColor) window.GAME.onColor(el.dataset.color);
+      });
+    });
+    [['engBtn','eng'],['nitBtn','nit'],['hanBtn','han']].forEach(function(p) {
+      document.getElementById(p[0]).addEventListener('click', function() {
+        var s = window.GAME.save, cost = s[p[1]] * 100;
+        if (s[p[1]] < 5 && s.coins >= cost) { s.coins -= cost; s[p[1]]++; saveGame(); refreshUI(); }
+      });
+    });
+    window.GAME.refreshUI = refreshUI;
+    window.GAME.saveGame = saveGame;
+  </script>
+
+  <!-- 3D-движок -->
   <script type="importmap">
     {
       "imports": {
@@ -146,23 +197,13 @@
   <script type="module">
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+    const G = window.GAME;
     const loadingText = document.getElementById('loadingText');
     const overlay = document.getElementById('overlay');
 
-    // Безопасное сохранение
-    let save = { coins: 150, eng: 1, nit: 1, han: 1, color: '#111111' };
-    try {
-      const raw = localStorage.getItem('dodge_save_v1');
-      if (raw) save = Object.assign(save, JSON.parse(raw));
-    } catch (e) {}
-    function writeSave() {
-      try { localStorage.setItem('dodge_save_v1', JSON.stringify(save)); } catch (e) {}
-    }
-
     // Звук V8
-    let audioCtx = null, engOsc1 = null, engOsc2 = null, engGain = null, noiseGain = null, soundOn = true;
+    let audioCtx = null, engOsc1 = null, engOsc2 = null, engGain = null, noiseGain = null;
     function initAudio() {
       try {
         if (audioCtx) return;
@@ -185,8 +226,8 @@
 
     function playCrashSound() {
       try {
-        if (!audioCtx || !soundOn) return;
-        const osc = audioCtx.createOscillator(); const g = audioCtx.createGain();
+        if (!audioCtx || !G.soundOn) return;
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = 'sawtooth'; osc.frequency.setValueAtTime(140, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(28, audioCtx.currentTime + 0.45);
         g.gain.setValueAtTime(0.45, audioCtx.currentTime);
@@ -194,12 +235,6 @@
         osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.46);
       } catch (e) {}
     }
-
-    document.getElementById('soundBtn').addEventListener('click', () => {
-      soundOn = !soundOn;
-      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
-      if (engGain && !soundOn) { engGain.gain.value = 0; noiseGain.gain.value = 0; }
-    });
 
     // Сцена
     const scene = new THREE.Scene();
@@ -219,14 +254,11 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.3;
     document.body.appendChild(renderer.domElement);
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-    scene.add(new THREE.HemisphereLight('#c4d8ff', '#2a2232', 1.15));
-    const sun = new THREE.DirectionalLight('#ffd7a8', 2.6);
+    scene.add(new THREE.HemisphereLight('#c4d8ff', '#2a2232', 1.5));
+    const sun = new THREE.DirectionalLight('#ffd7a8', 3.0);
     sun.position.set(8, 20, 14); sun.castShadow = true;
     scene.add(sun);
 
@@ -268,35 +300,25 @@
       });
     }
 
-    // Игрок (Dodge)
-    const playerGroup = new THREE.Group();
-    scene.add(playerGroup);
+    // Игрок
+    const playerGroup = new THREE.Group(); scene.add(playerGroup);
     const wheels = [], bodyMaterials = [];
-
     const flameMat = new THREE.MeshBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.9 });
     const flameGeo = new THREE.ConeGeometry(0.13, 0.85, 8); flameGeo.rotateX(Math.PI / 2);
     const flameL = new THREE.Mesh(flameGeo, flameMat); const flameR = new THREE.Mesh(flameGeo, flameMat);
     flameL.position.set(-0.52, 0.34, 2.55); flameR.position.set(0.52, 0.34, 2.55);
     flameL.visible = flameR.visible = false; playerGroup.add(flameL, flameR);
 
-    function applyCarColor(hex) {
-      save.color = hex; writeSave();
-      bodyMaterials.forEach(m => m.color.set(hex));
-    }
+    G.onColor = (hex) => bodyMaterials.forEach(m => m.color.set(hex));
 
-    loadingText.textContent = 'Загрузка dodge.glb...';
     const loader = new GLTFLoader();
     loader.load('./dodge.glb', (gltf) => {
-      const wrapper = new THREE.Group();
-      const model = gltf.scene;
-      wrapper.add(model);
-      model.rotation.y = Math.PI;
-      model.updateMatrixWorld(true);
+      const wrapper = new THREE.Group(), model = gltf.scene;
+      wrapper.add(model); model.rotation.y = Math.PI; model.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(wrapper);
       const size = box.getSize(new THREE.Vector3());
       const scale = 4.7 / Math.max(size.x, size.y, size.z, 1);
-      wrapper.scale.setScalar(scale);
-      wrapper.updateMatrixWorld(true);
+      wrapper.scale.setScalar(scale); wrapper.updateMatrixWorld(true);
       box.setFromObject(wrapper);
       const center = box.getCenter(new THREE.Vector3());
       wrapper.position.set(-center.x, -box.min.y, -center.z);
@@ -306,15 +328,14 @@
         const n = (child.name || '').toLowerCase();
         if (n.includes('wheel') || n.includes('tire') || n.includes('tyre') || n.includes('rim')) wheels.push(child);
         if (child.material && child.material.isMeshStandardMaterial) {
-          child.material.envMapIntensity = 1.6;
           if (n.includes('body') || n.includes('paint') || n.includes('car') || n.includes('chassis')) bodyMaterials.push(child.material);
         }
       });
-      if (save.color !== '#111111') applyCarColor(save.color);
+      if (G.save.color !== '#111111') G.onColor(G.save.color);
       playerGroup.add(wrapper);
-      loadingText.textContent = 'Dodge загружен!';
+      loadingText.textContent = 'Dodge готов!';
     }, undefined, () => {
-      loadingText.textContent = 'Не найден dodge.glb — жми ПОЕХАЛИ';
+      loadingText.textContent = 'dodge.glb не найден';
     });
 
     // Трафик и препятствия
@@ -343,64 +364,34 @@
       scene.add(obj); obstacles.push(obj);
     }
 
-    // Гараж UI
-    function refreshGarageUI() {
-      document.getElementById('coinVal').textContent = Math.floor(save.coins);
-      document.getElementById('engLvl').textContent = save.eng;
-      document.getElementById('nitLvl').textContent = save.nit;
-      document.getElementById('hanLvl').textContent = save.han;
-      [['engBtn', save.eng], ['nitBtn', save.nit], ['hanBtn', save.han]].forEach(([id, lvl]) => {
-        const b = document.getElementById(id), cost = lvl * 100;
-        b.textContent = lvl >= 5 ? 'МАКС' : `${cost} 💰`;
-        b.disabled = lvl >= 5 || save.coins < cost;
-      });
-      document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.color === save.color));
-    }
-    refreshGarageUI();
-
-    document.querySelectorAll('.swatch').forEach(s => {
-      s.addEventListener('click', () => { applyCarColor(s.dataset.color); refreshGarageUI(); });
-    });
-    [['engBtn','eng'],['nitBtn','nit'],['hanBtn','han']].forEach(([id, key]) => {
-      document.getElementById(id).addEventListener('click', () => {
-        const cost = save[key] * 100;
-        if (save[key] < 5 && save.coins >= cost) { save.coins -= cost; save[key]++; writeSave(); refreshGarageUI(); }
-      });
-    });
-
-    // Управление
-    let isPlaying = false, score = 0, speed = 40, playerX = 0, spawnTimer = 0;
-    const input = { left: false, right: false, nitro: false };
-    window.addEventListener('keydown', e => {
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
-      if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
-      if (e.code === 'Space' || e.code === 'ShiftLeft') input.nitro = true;
-    });
-    window.addEventListener('keyup', e => {
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
-      if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
-      if (e.code === 'Space' || e.code === 'ShiftLeft') input.nitro = false;
-    });
-    function bindBtn(id, key) {
-      const btn = document.getElementById(id);
-      const on = e => { e.preventDefault(); input[key] = true; };
-      const off = e => { e.preventDefault(); input[key] = false; };
-      btn.addEventListener('touchstart', on, { passive: false });
-      btn.addEventListener('touchend', off, { passive: false });
-      btn.addEventListener('mousedown', on); btn.addEventListener('mouseup', off); btn.addEventListener('mouseleave', off);
-    }
-    bindBtn('leftBtn', 'left'); bindBtn('rightBtn', 'right'); bindBtn('nitroBtn', 'nitro');
-
-    document.getElementById('startBtn').addEventListener('click', () => {
+    let score = 0, speed = 40, playerX = 0, spawnTimer = 0;
+    G.onStart = () => {
       initAudio();
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      isPlaying = true; score = 0; speed = 40; playerX = 0;
-      playerGroup.position.set(0, 0, 0);
-      obstacles.forEach(o => scene.remove(o)); obstacles.length = 0;
-      spawnTimer = 0.6;
-      overlay.style.display = 'none';
-    });
+      score = 0; speed = 40; playerX = 0; playerGroup.position.set(0, 0, 0);
+      obstacles.forEach(o => scene.remove(o)); obstacles.length = 0; spawnTimer = 0.6;
+    };
 
     function gameOver() {
-      isPlaying = false; playCrashSound();
-      if (eng
+      G.isPlaying = false; playCrashSound();
+      if (engGain) { engGain.gain.value = 0; noiseGain.gain.value = 0; }
+      flameL.visible = flameR.visible = false;
+      const earned = Math.floor(score / 12);
+      G.save.coins += earned; G.saveGame(); G.refreshUI();
+      document.getElementById('overlayTitle').textContent = 'АВАРИЯ!';
+      document.getElementById('overlayDesc').textContent = `Счёт: ${Math.floor(score)} (+${earned} 💰)`;
+      document.getElementById('startBtn').textContent = 'ЗАНОВО';
+      overlay.style.display = 'flex';
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') G.input.left = true;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') G.input.right = true;
+      if (e.code === 'Space' || e.code === 'ShiftLeft') G.input.nitro = true;
+    });
+    window.addEventListener('keyup', e => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') G.input.left = false;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') G.input.right = false;
+      if (e.code === 'Space' || e.code === 'ShiftLeft') G.input.nitro = false;
+    });
+    [['leftBtn','left'],['rightBtn','right'],['nitroBtn','nitro'
