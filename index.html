@@ -9,7 +9,6 @@
     html, body { width: 100%; height: 100dvh; overflow: hidden; background: #0b0e14; font-family: system-ui, -apple-system, sans-serif; }
     canvas { display: block; width: 100%; height: 100%; }
 
-    /* HUD */
     #hud {
       position: fixed; top: env(safe-area-inset-top, 12px); left: 12px; right: 12px;
       display: flex; justify-content: space-between; align-items: flex-start;
@@ -31,7 +30,6 @@
     }
     #switchBtn:active { transform: scale(0.95); }
 
-    /* Сенсорные кнопки для телефона */
     #controls {
       position: fixed; bottom: max(env(safe-area-inset-bottom, 16px), 16px); left: 16px; right: 16px;
       display: flex; justify-content: space-between; align-items: center;
@@ -55,7 +53,6 @@
     }
     #nitroBtn:active { transform: scale(0.94); filter: brightness(1.15); }
 
-    /* Стартовый экран / Game Over */
     #overlay {
       position: fixed; inset: 0; background: rgba(6, 9, 15, 0.72); backdrop-filter: blur(6px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -77,7 +74,7 @@
 
   <div id="hud">
     <div class="panel" id="scoreBox">Счёт: <span id="scoreVal">0</span></div>
-    <button id="switchBtn">Авто: Dodge</button>
+    <button id="switchBtn">Авто: Civic</button>
     <div class="panel" id="speedBox"><span id="speedVal">0</span> км/ч</div>
   </div>
 
@@ -91,12 +88,11 @@
 
   <div id="overlay">
     <h1 id="overlayTitle">3D Street Runner</h1>
-    <p id="overlayDesc">Выбирай Dodge или Civic и гоняй по трассе</p>
+    <p id="overlayDesc">Выбирай Civic или Dodge и гоняй по трассе</p>
     <button id="startBtn">ПОЕХАЛИ</button>
-    <div id="loadingText">Загрузка моделей Dodge.glb и Civic.glb...</div>
+    <div id="loadingText">Загрузка моделей...</div>
   </div>
 
-  <!-- Three.js + GLTFLoader + RoomEnvironment -->
   <script type="importmap">
     {
       "imports": {
@@ -111,7 +107,6 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    // --- СЦЕНА И РЕАЛИСТИЧНЫЙ РЕНДЕР ---
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#1a2332');
     scene.fog = new THREE.FogExp2('#1a2332', 0.0085);
@@ -128,11 +123,9 @@
     renderer.toneMappingExposure = 1.15;
     document.body.appendChild(renderer.domElement);
 
-    // HDR-окружение для реалистичных отражений на кузове
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
 
-    // --- ОСВЕЩЕНИЕ ---
     const hemiLight = new THREE.HemisphereLight('#a5c9ff', '#2a2d34', 0.85);
     scene.add(hemiLight);
 
@@ -150,15 +143,12 @@
     sunLight.shadow.bias = -0.0005;
     scene.add(sunLight);
 
-    // --- ПРОЦЕДУРНЫЙ АСФАЛЬТ ---
     function createRoadTexture() {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#20242c';
       ctx.fillRect(0, 0, 512, 512);
-
-      // Зернистость асфальта
       for (let i = 0; i < 18000; i++) {
         const x = Math.random() * 512;
         const y = Math.random() * 512;
@@ -166,12 +156,9 @@
         ctx.fillStyle = `rgb(${v},${v},${v+4})`;
         ctx.fillRect(x, y, 2, 2);
       }
-      // Боковые сплошные линии
       ctx.fillStyle = '#e2e8f0';
       ctx.fillRect(24, 0, 10, 512);
       ctx.fillRect(478, 0, 10, 512);
-
-      // Пунктирная разметка полос
       ctx.fillStyle = '#facc15';
       for (let y = 0; y < 512; y += 96) {
         ctx.fillRect(174, y, 8, 52);
@@ -186,17 +173,12 @@
     }
 
     const roadTex = createRoadTexture();
-    const roadMat = new THREE.MeshStandardMaterial({
-      map: roadTex,
-      roughness: 0.72,
-      metalness: 0.12
-    });
+    const roadMat = new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.72, metalness: 0.12 });
     const road = new THREE.Mesh(new THREE.PlaneGeometry(16, 260), roadMat);
     road.rotation.x = -Math.PI / 2;
     road.receiveShadow = true;
     scene.add(road);
 
-    // Обочины
     const groundMat = new THREE.MeshStandardMaterial({ color: '#1b2620', roughness: 0.95 });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 260), groundMat);
     ground.rotation.x = -Math.PI / 2;
@@ -204,7 +186,6 @@
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // Фонари вдоль дороги
     const poles = [];
     const poleMat = new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.6, roughness: 0.4 });
     const lampMat = new THREE.MeshStandardMaterial({ color: '#fef08a', emissive: '#facc15', emissiveIntensity: 2.2 });
@@ -224,15 +205,14 @@
       });
     }
 
-    // --- ЗАГРУЗКА МОДЕЛЕЙ DODGE.GLB И CIVIC.GLB ---
     const playerGroup = new THREE.Group();
     scene.add(playerGroup);
 
-    const cars = { dodge: null, civic: null };
-    let currentCarName = 'dodge';
+    const cars = { civic: null, dodge: null };
+    let currentCarName = 'civic';
 
     const loader = new GLTFLoader();
-    let loadedCount = 0;
+    const loadingText = document.getElementById('loadingText');
 
     function normalizeCar(model, targetLength = 4.5) {
       const box = new THREE.Box3().setFromObject(model);
@@ -241,14 +221,11 @@
       const scale = targetLength / (maxDim || 1);
       model.scale.setScalar(scale);
 
-      // Ставим колёса ровно на землю (y = 0) и центрируем
       box.setFromObject(model);
       const center = box.getCenter(new THREE.Vector3());
       model.position.x -= center.x;
       model.position.z -= center.z;
       model.position.y -= box.min.y;
-
-      // Разворачиваем носом вперёд (если едет задом, поменяй Math.PI на 0)
       model.rotation.y = Math.PI;
 
       model.traverse(child => {
@@ -263,43 +240,32 @@
       return model;
     }
 
-    function onModelReady() {
-      loadedCount++;
-      if (loadedCount === 2) {
-        document.getElementById('loadingText').textContent = 'Обе машины готовы!';
-      }
-    }
-
-    loader.load('./Dodge.glb', (gltf) => {
-      cars.dodge = normalizeCar(gltf.scene);
-      cars.dodge.visible = (currentCarName === 'dodge');
-      playerGroup.add(cars.dodge);
-      onModelReady();
-    }, undefined, () => {
-      document.getElementById('loadingText').textContent = 'Не найден Dodge.glb (проверь имя файла на GitHub)';
-      onModelReady();
-    });
-
     loader.load('./Civic.glb', (gltf) => {
       cars.civic = normalizeCar(gltf.scene);
       cars.civic.visible = (currentCarName === 'civic');
       playerGroup.add(cars.civic);
-      onModelReady();
+      loadingText.textContent = 'Civic загружен!';
     }, undefined, () => {
-      document.getElementById('loadingText').textContent = 'Не найден Civic.glb (проверь имя файла на GitHub)';
-      onModelReady();
+      loadingText.textContent = 'Ошибка загрузки Civic.glb';
     });
 
-    // Переключение Dodge <-> Civic
+    loader.load('./dodge.glb', (gltf) => {
+      cars.dodge = normalizeCar(gltf.scene);
+      cars.dodge.visible = (currentCarName === 'dodge');
+      playerGroup.add(cars.dodge);
+      loadingText.textContent = 'Обе машины готовы!';
+    }, undefined, () => {
+      // Если dodge.glb пока не залит, просто играем на Civic
+    });
+
     const switchBtn = document.getElementById('switchBtn');
     switchBtn.addEventListener('click', () => {
-      currentCarName = currentCarName === 'dodge' ? 'civic' : 'dodge';
-      if (cars.dodge) cars.dodge.visible = (currentCarName === 'dodge');
+      currentCarName = currentCarName === 'civic' ? 'dodge' : 'civic';
       if (cars.civic) cars.civic.visible = (currentCarName === 'civic');
-      switchBtn.textContent = currentCarName === 'dodge' ? 'Авто: Dodge' : 'Авто: Civic';
+      if (cars.dodge) cars.dodge.visible = (currentCarName === 'dodge');
+      switchBtn.textContent = currentCarName === 'civic' ? 'Авто: Civic' : 'Авто: Dodge';
     });
 
-    // --- ТРАФИК (ПРЕПЯТСТВИЯ) ---
     const obstacles = [];
     const obsColors = ['#dc2626', '#2563eb', '#e2e8f0', '#475569', '#d97706'];
     const lanes = [-4.6, 0, 4.6];
@@ -314,20 +280,17 @@
       const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.65, 2.2), new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.8, roughness: 0.15 }));
       cabin.position.set(0, 1.4, -0.2);
       cabin.castShadow = true;
-      // Задние стоп-сигналы
       const tailMat = new THREE.MeshStandardMaterial({ color: '#ff2222', emissive: '#ff1111', emissiveIntensity: 2.0 });
       const tl = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.18, 0.1), tailMat);
       tl.position.set(-0.7, 0.8, 2.1);
       const tr = tl.clone();
       tr.position.x = 0.7;
-
       g.add(body, cabin, tl, tr);
       g.position.set(lanes[Math.floor(Math.random() * lanes.length)], 0, zPos);
       scene.add(g);
       obstacles.push(g);
     }
 
-    // --- УПРАВЛЕНИЕ ---
     let isPlaying = false;
     let score = 0;
     let speed = 38;
@@ -362,7 +325,6 @@
     bindBtn('rightBtn', 'right');
     bindBtn('nitroBtn', 'nitro');
 
-    // Старт / Рестарт
     const overlay = document.getElementById('overlay');
     const scoreVal = document.getElementById('scoreVal');
     const speedVal = document.getElementById('speedVal');
@@ -388,7 +350,6 @@
       overlay.style.display = 'flex';
     }
 
-    // --- ИГРОВОЙ ЦИКЛ ---
     const clock = new THREE.Clock();
 
     function animate() {
@@ -399,7 +360,6 @@
         const targetSpeed = input.nitro ? 78 : Math.min(62, 38 + score * 0.02);
         speed += (targetSpeed - speed) * delta * 3.2;
 
-        // Руление
         let steer = 0;
         if (input.left) steer -= 1;
         if (input.right) steer += 1;
@@ -407,32 +367,27 @@
         playerX = THREE.MathUtils.clamp(playerX, -6.2, 6.2);
         playerGroup.position.x = THREE.MathUtils.lerp(playerGroup.position.x, playerX, delta * 12);
 
-        // Лёгкий наклон кузова в повороте
         targetTilt = -steer * 0.08;
         playerGroup.rotation.z = THREE.MathUtils.lerp(playerGroup.rotation.z, targetTilt, delta * 10);
         playerGroup.rotation.y = THREE.MathUtils.lerp(playerGroup.rotation.y, -steer * 0.09, delta * 10);
 
-        // Динамический FOV от нитро
         const targetFov = input.nitro ? 72 : 60;
         camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, delta * 5);
         camera.updateProjectionMatrix();
         camera.position.x = THREE.MathUtils.lerp(camera.position.x, playerGroup.position.x * 0.45, delta * 6);
 
-        // Прокрутка дороги и фонарей
         roadTex.offset.y -= speed * delta * 0.055;
         poles.forEach(p => {
           p.position.z += speed * delta;
           if (p.position.z > 25) p.position.z -= 160;
         });
 
-        // Спавн трафика
         spawnTimer -= delta;
         if (spawnTimer <= 0) {
           spawnObstacle(-150);
           spawnTimer = Math.max(0.55, 1.35 - speed * 0.008);
         }
 
-        // Движение трафика и проверка столкновений
         for (let i = obstacles.length - 1; i >= 0; i--) {
           const o = obstacles[i];
           o.position.z += (speed - 14) * delta;
@@ -451,7 +406,6 @@
         scoreVal.textContent = Math.floor(score);
         speedVal.textContent = Math.floor(speed * 2.8);
       } else {
-        // Плавный облёт камеры на экране паузы/старта
         const t = performance.now() * 0.0004;
         camera.position.x = Math.sin(t) * 2.2;
         camera.lookAt(0, 0.8, 0);
